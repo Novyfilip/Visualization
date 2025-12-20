@@ -5,24 +5,99 @@ from figures import *
  
 # This function arranges the plots in an html layout
 def draw_pane(topbar_tab, sidebar_tab, layout="grid"):
-    # Here we would have the logic to draw different content based on the selected tabs
-
-    if layout == "grid":
-        pane = html.Div(
+    if topbar_tab == "topic-3":
+        if layout == "grid":
+            # Get available songs for the selected decade
+            available_songs = get_songs_for_decade(sidebar_tab)
+            song_options = [{"label": song, "value": song} for song in available_songs]
+            
+            pane = html.Div(
+                style={
+                    "padding": "30px",
+                    "display": "grid",
+                    "gridTemplateColumns": "3fr 1fr 3fr 1fr",  # Columns 1 and 3 are wider
+                    "gridTemplateRows": "1fr auto",  # First row is fixed, second row fills available space
+                    "gridGap": "30px",
+                    "background": "rgba(0,0,0,0)"  # Transparent background for the grid
+                },
+                children=[
+                    html.Div(
+                        dcc.Dropdown(
+                            id="song-1-dropdown",
+                            options=song_options,
+                            value=available_songs[0] if available_songs else None,
+                            style={"color": "black"}
+                        ),
+                        style={"background": "rgba(0,0,0,0)", "padding": "20px"}
+                    ),
+                    html.Div("Play buttons placeholder", style={"background": "rgba(0,0,0,0)", "padding": "20px"}),
+                    html.Div(
+                        dcc.Dropdown(
+                            id="song-2-dropdown",
+                            options=song_options,
+                            value=available_songs[1] if len(available_songs) > 1 else available_songs[0],
+                            style={"color": "black"}
+                        ),
+                        style={"background": "rgba(0,0,0,0)", "padding": "20px"}
+                    ),
+                    html.Div("Play buttons placeholder", style={"background": "rgba(0,0,0,0)", "padding": "20px"}),
+                    html.Div(
+                        draw_figure(topbar_tab, sidebar_tab),
+                        style={
+                            "background": "rgba(0,0,0,0)",  # Transparent background for the graph container
+                            "padding": "20px",
+                            "gridColumn": "1 / -1",  # Span across all columns in the second row
+                        },
+                    ),
+                ],
+            )
+            
+        else:
+            pane = f"You have selected Topbar Tab: {topbar_tab} and Sidebar Tab: {sidebar_tab}, The layout you specified ({layout}) is not yet implemented"
+    elif topbar_tab == 'topic-4':
+        if layout == 'grid':
+            pane = html.Div(
             style={
                 "padding": "30px",
                 "display": "grid",
-                "gridTemplateColumns": "1fr 1fr", #2 equal columns
-                "gridTemplateRows": "1fr 1fr", #2 equal rows
+                "gridTemplateColumns": "1fr 1fr",
+                "gridTemplateRows": "1fr 1fr",
                 "gridGap": "30px",
+                "background": "rgba(0,0,0,0)"
             },
             children=[
-    html.Div(draw_figure(topbar_tab, sidebar_tab), style={"background": "#ccc", "padding": "20px"})
-    for i in range(4)
-],
+                # Upper left - decade card
+                html.Div(create_decade_card(sidebar_tab), style={"background": "rgba(0,0,0,0)", "padding": "20px"}),
+                
+                # Upper right - empty for now
+                html.Div("Future visualization", style={"background": "rgba(0,0,0,0)", "padding": "20px"}),
+                
+                # Bottom left - declining genres
+                html.Div(dcc.Graph(figure=draw_change(sidebar_tab, genre_counts, "asc")), style={"background": "rgba(0,0,0,0)", "padding": "20px"}),
+                
+                # Bottom right - rising genres
+                html.Div(dcc.Graph(figure=draw_change(sidebar_tab, genre_counts, "desc")), style={"background": "rgba(0,0,0,0)", "padding": "20px"}),
+            ],
         )
     else:
-        pane = f"You have selected Topbar Tab: {topbar_tab} and Sidebar Tab: {sidebar_tab}"
+        if layout == "grid":
+            pane = html.Div(
+                style={
+                    "padding": "30px",
+                    "display": "grid",
+                    "gridTemplateColumns": "1fr 1fr",  # 2 equal columns
+                    "gridTemplateRows": "1fr 1fr",  # 2 equal rows
+                    "gridGap": "30px",
+                    "background": "rgba(0,0,0,0)"  # Transparent background for the grid
+                },
+                children=[
+                    html.Div(draw_figure(topbar_tab, sidebar_tab), style={"background": "rgba(0,0,0,0)", "padding": "20px"})  # Transparent
+                    for i in range(4)
+                ],
+            )
+        else:
+            pane = f"You have selected Topbar Tab: {topbar_tab} and Sidebar Tab: {sidebar_tab}, The layout you specified ({layout}) is not yet implemented"
+    
     return pane
 
 
@@ -50,10 +125,10 @@ app.layout = html.Div(id = "root_container", children=[
     #Topbar
     html.Div(children = [
         dcc.Tabs(id="topbar_tabs", value="topic-1", children=[
-            dcc.Tab(label="Home", value="topic-1"),
-            dcc.Tab(label="Compare", value="topic-2"),
-            dcc.Tab(label="Listen", value="topic-3"),
-            dcc.Tab(label="Changes", value="topic-4")
+            dcc.Tab(label="Analysis 1", value="topic-1"),
+            dcc.Tab(label="Analysis 2", value="topic-2"),
+            dcc.Tab(label="Compare/Listen", value="topic-3"),
+            dcc.Tab(label="Changes", value="topic-4"),
         ])
     ], #TODO fix the dimensions of the tabs this can be done by disabeling mobile mode
              style={"background" : "#3D2C2C", "flexDirection" : "column"}), #careful height topbar depends on height of dcc.tabs
@@ -103,10 +178,13 @@ app.layout = html.Div(id = "root_container", children=[
 def render_content(topbar_tab_value, sidebar_tab_value):
     # This function takes the Input value as an argument
 
-    #with os mudule
+    #This is for changing the background image depending on what decade is selected
     filename = sidebar_tab_value + ".png"
     root_style = {"display" : "flex", "flexDirection" : "column", "height" : "100vh", "width" : "100vw", 
-                  "backgroundImage": f"url('/assets/{filename}')"
+                  "backgroundImage": f"url('/assets/{filename}')", 
+                  "background-size": "cover",
+                  "background-position": "center",
+                  "background-repeat": "no-repeat"
                  }
     
     return draw_pane(topbar_tab_value, sidebar_tab_value), root_style
@@ -114,4 +192,4 @@ def render_content(topbar_tab_value, sidebar_tab_value):
 
 # Run the app
 if __name__ == "__main__":
-    app.run(debug=True, port = 8051)
+    app.run(debug=True, port=8051)
