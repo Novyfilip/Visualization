@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+*test*
+genre_year_counts.csv
+main_data_kaggle.csv
+spider_graph_data.csv
+genre_counts_preprocessed.csv
+dist/
+build/

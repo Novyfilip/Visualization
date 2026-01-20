@@ -1,0 +1,505 @@
+body {
+    /* This is to get rid of the scrollbar */
+    /* 1. Removes the default margin around the page edge.*/
+    margin: 0;
+
+    /* 2. Removes default internal spacing. */
+    padding: 0;
+
+    /* 3. The Layout Saver: Changes how size is calculated. 
+    now if we set something to 100vh any content inside will get squished instead of addede*/
+    box-sizing: border-box;
+
+
+    /* Add Background image */
+    /*background-image: url('path/to/your/image.jpg');  Is being set dynamically */
+    background-size: cover; /* Ensures the image covers the entire area */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+}
+
+/* Honeycomb Stacking Layout */
+.honeycomb-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    /* Negative margin to pull rows closer vertically. 
+       Adjust based on the aspect ratio of the hexagon. */
+    gap: 10px;
+    padding: 30px;
+    align-content: flex-start;
+}
+
+.honeycomb-cell {
+    width: 260px; 
+    height: 280px; 
+    position: relative;
+    
+    /* Hexagon Shape (Pointy topped) */
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    
+    /* Pull them closer to simulate a hive. 
+       Horizontal touching is automatic with flex. 
+       Vertical pull is needed. */
+    margin: -20px -5px; 
+    
+    background-color: rgba(30, 30, 40, 0.7); 
+    border: 1px solid rgba(255,255,255,0.05); /* Border might get clipped */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    transition: transform 0.2s ease, z-index 0s;
+    z-index: 1;
+}
+
+.honeycomb-cell:hover {
+    transform: scale(1.15); 
+    background-color: rgba(60, 60, 80, 0.95);
+    z-index: 100;
+}
+
+.honeycomb-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 102;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 0;
+}
+
+.honeycomb-cell:hover .honeycomb-title {
+    opacity: 1;
+}
+/* Decade Selection Tabs */
+.decade-tab {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    border: none !important;
+    font-size: 1.1rem !important; /* Slightly smaller */
+    font-weight: 500;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.2s ease;
+    padding: 8px 16px !important;
+    border-radius: 4px !important; /* Less rounded */
+    margin: 0 2px !important;
+}
+
+.decade-tab--selected {
+    background-color: rgba(255, 255, 255, 0.1) !important; /* Subtle highlight */
+    color: #ffffff !important;
+    box-shadow: none; /* Removed glow */
+    transform: none; /* Removed scale */
+}
+
+.decade-tab:hover {
+    color: #e0e0e0 !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+
+
+/* Top Bar Tabs */
+.top-tab {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    border: none !important;
+    font-size: 1rem !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: all 0.2s ease;
+    padding: 12px 20px !important; /* Larger click area */
+    border-radius: 4px;
+    border-bottom: none !important; /* Remove bottom border style */
+}
+
+.top-tab--selected {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-bottom: none !important;
+    text-shadow: none;
+}
+
+.top-tab:hover {
+    color: #e0e0e0 !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Dark Mode Dropdowns */
+.Select-control {
+    background-color: rgba(30, 30, 40, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border-radius: 5px !important;
+}
+.Select-value-label {
+    color: white !important;
+}
+.Select-placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+.Select-menu-outer {
+    background-color: #1a1c2c !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+}
+.VirtualuzedSelectOption {
+    background-color: #1a1c2c !important;
+    color: white !important;
+}
+.VirtualizedSelectFocusedOption {
+    background-color: rgba(77, 150, 255, 0.2) !important;
+    color: white !important;
+} 
+/* Fix for dropdown arrow */
+.Select-arrow-zone {
+    color: white !important;
+}
+.Select-arrow {
+    border-color: white transparent transparent !important;
+}
+
+/* Fix input text color in dropdown */
+.Select-input > input {
+    color: white !important;
+}
+
+/* Multi-value tag styling */
+.Select--multi .Select-value {
+    background-color: rgba(77, 150, 255, 0.3) !important;
+    border: 1px solid rgba(77, 150, 255, 0.5) !important;
+    color: white !important;
+}
+.Select--multi .Select-value-icon {
+    border-right: 1px solid rgba(77, 150, 255, 0.5) !important;
+}
+.Select--multi .Select-value-icon:hover {
+    background-color: rgba(77, 150, 255, 0.5) !important;
+    color: white !important;
+}
+
+
+
+/* General Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05); 
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2); 
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4); 
+}
+
+
+
+/* Info Icon & Tooltip */
+.info-container {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 10;
+}
+
+.info-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    cursor: help;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.info-container:hover .info-icon {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #1a1a1a;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.info-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 35px; /* Above the icon */
+    left: 0;
+    width: 280px;
+    background-color: rgba(20, 22, 35, 0.95);
+    color: #eee;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    font-size: 0.85em;
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none; /* Prevents hovering the tooltip itself from getting stuck */
+}
+
+.info-container:hover .info-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.info-tooltip h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.1em;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 5px;
+}
+
+.info-tooltip ul {
+    margin: 0;
+    padding-left: 15px;
+}
+
+.info-tooltip li {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+
+
+/* Enhanced Info Icon */
+.info-icon {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(65, 105, 225, 0.6); /* Royal Blue */
+    color: white;
+    font-size: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(65, 105, 225, 0.6);
+    animation: pulse-glow 2s infinite;
+}
+
+.info-container:hover .info-icon {
+    background-color: rgba(65, 105, 225, 1);
+    animation: none;
+    transform: scale(1.1);
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(65, 105, 225, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(65, 105, 225, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(65, 105, 225, 0);
+    }
+}
+
+
+
+/* Feature Card Styling for Analysis 1 */
+.feature-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: help;
+    max-height: 48px; /* Collapsed height just for title */
+    overflow: hidden;
+    position: relative;
+    backdrop-filter: blur(5px);
+}
+
+.feature-card:hover {
+    background-color: rgba(30, 32, 45, 0.95); /* Opaque dark background on hover */
+    border-color: rgba(77, 150, 255, 0.5); /* Electric Blue border */
+    max-height: 200px; /* Expand */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    transform: translateY(-2px);
+    z-index: 10;
+}
+
+.feature-card h4 {
+    margin: 0;
+    color: #eee;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 24px; /* Fixed height for title alignment */
+}
+
+.feature-card h4 .toggle-icon {
+    font-size: 1.2em;
+    color: rgba(255,255,255,0.5);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover h4 .toggle-icon {
+    transform: rotate(45deg); /* Turn + to x, or similar */
+    color: #4D96FF;
+}
+
+.feature-card:hover h4 {
+    color: #4D96FF; /* Highlight title on hover */
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    opacity: 0;
+    margin: 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #ccc;
+    transform: translateY(10px);
+    transition: all 0.3s ease 0.1s; /* Delay text appearance slightly */
+}
+
+.feature-card:hover p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* Info Placeholder (Text Pill) */
+.info-placeholder {
+    background-color: rgba(65, 105, 225, 0.2); 
+    color: rgba(255, 255, 255, 0.9);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    border: 1px solid rgba(65, 105, 225, 0.4);
+    cursor: help;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.info-container:hover .info-placeholder {
+    background-color: rgba(65, 105, 225, 0.8);
+    border-color: rgba(65, 105, 225, 1);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(65, 105, 225, 0.6);
+}
+
+/* Adjust Info Container positioning if needed */
+.info-container {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    z-index: 20; /* Ensure it's above other elements */
+}
+
+/* Ensure tooltip aligns with new placeholder */
+.info-tooltip {
+    bottom: 45px; /* Adjust based on pill height */
+    left: 0;
+}
+
+
+
+/* Legend Tooltip Styles */
+.legend-container {
+    position: relative;
+    cursor: help;
+    transition: background-color 0.3s ease;
+}
+
+.legend-container:hover {
+    background-color: rgba(0,0,0,0.6) !important;
+}
+
+.legend-tooltip {
+    visibility: hidden;
+    width: 320px;
+    background-color: rgba(20, 22, 35, 0.95);
+    color: #fff;
+    text-align: left;
+    border-radius: 8px;
+    padding: 12px;
+    position: absolute;
+    z-index: 1000;
+    top: 110%; /* Place below the legend */
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease, top 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    pointer-events: none;
+}
+
+.legend-container:hover .legend-tooltip {
+    visibility: visible;
+    opacity: 1;
+    top: 100%;
+}
+
+.legend-tooltip h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1em;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 5px;
+}
+
+.legend-tooltip ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.legend-tooltip li {
+    margin-bottom: 6px;
+    font-size: 0.9em;
+    line-height: 1.4;
+    display: flex;
+}
+
+.legend-tooltip li strong {
+    min-width: 90px;
+    display: inline-block;
+}
+
+
+
+/* Legend Clickable Styles - Override Hover */
+.legend-container:hover .legend-tooltip {
+    /* Disable CSS hover visibility */
+    visibility: hidden; 
+    opacity: 0;
+}
+
+
